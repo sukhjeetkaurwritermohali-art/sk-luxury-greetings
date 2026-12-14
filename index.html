@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SK Luxury Greetings</title>
+<style>
+body {
+ margin:0; min-height:100vh;
+ display:flex; flex-direction:column;
+ align-items:center; justify-content:center;
+ background:radial-gradient(circle,#164b49,#090d20);
+ color:white; font-family:Georgia,serif;
+ text-align:center; padding:15px;
+ overflow-x:hidden;
+}
+.card {
+ width:min(360px,90vw);
+ padding:25px 15px;
+ border:3px solid gold;
+ border-radius:22px;
+ background:linear-gradient(150deg,#a00028,#26071c);
+ box-shadow:0 0 35px gold;
+ position:relative;
+}
+h1 {color:#ffe69a;font-size:38px}
+.tree {font-size:110px;animation:sway 3s infinite}
+@keyframes sway {
+ 50% {transform:rotate(5deg) scale(1.05)}
+}
+.name {font-size:27px;color:#ffe69a;font-style:italic}
+p {line-height:1.7;font-size:17px}
+input {
+ padding:13px;border-radius:9px;
+ border:2px solid gold;font-size:16px;
+ width:min(250px,70vw);margin-top:20px;
+}
+button {
+ padding:13px 18px;border:0;
+ border-radius:9px;background:gold;
+ font-weight:bold;margin:10px;cursor:pointer;
+}
+.snow {
+ position:fixed;top:-20px;color:white;
+ animation:fall linear infinite;
+ pointer-events:none;
+}
+@keyframes fall {
+ to {transform:translateY(110vh)}
+}
+</style>
+</head>
+<body>
+<div class="card">
+ <div style="color:gold;letter-spacing:3px">
+ SK LUXURY GREETINGS
+ </div>
+ <h1>Merry Christmas!</h1>
+ <div class="tree">🎄</div>
+ <div style="font-size:38px">🎅🏻 🎁</div>
+ <p>May your Christmas be full of love,<br>
+ happiness and beautiful memories.</p>
+ <div class="name" id="person">Dear Friend ❤️</div>
+ <p>Wishing You A Magical Christmas!</p>
+ <div style="color:gold">❄️ With Love ❄️</div>
+</div>
+
+<div>
+ <input id="name" placeholder="Enter Your Name">
+ <br>
+ <button onclick="makeCard()">Create My Card ❤️</button>
+ <button onclick="shareCard()">Share My Card 🔗</button>
+</div>
+<div id="result"></div>
+
+<script>
+function makeCard(){
+ let n=document.getElementById('name').value.trim();
+ if(!n){alert('Please enter your name');return;}
+ document.getElementById('person').textContent='Dear '+n+' ❤️';
+ let url=new URL(location.href);
+ url.searchParams.set('name',n);
+ history.replaceState(null,'',url);
+ document.getElementById('result').textContent='Your card is ready!';
+}
+function shareCard(){
+ makeCard();
+ if(!document.getElementById('name').value.trim())return;
+ if(navigator.share){
+  navigator.share({title:'My Christmas Card',url:location.href});
+ }else{
+  navigator.clipboard.writeText(location.href)
+  .then(()=>alert('Card link copied!'));
+ }
+}
+let n=new URLSearchParams(location.search).get('name');
+if(n){
+ document.getElementById('person').textContent='Dear '+n+' ❤️';
+ document.getElementById('name').value=n;
+}
+for(let i=0;i<35;i++){
+ let s=document.createElement('div');
+ s.className='snow';s.textContent='❄';
+ s.style.left=Math.random()*100+'vw';
+ s.style.animationDuration=(4+Math.random()*6)+'s';
+ s.style.animationDelay=(-Math.random()*8)+'s';
+ document.body.appendChild(s);
+}
+</script>
+</body>
+  </html>
+  
