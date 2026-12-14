@@ -111,7 +111,10 @@ for(let i=0;i<35;i++){
 <div style="text-align:center; margin:25px auto;">
   <h2>Personalised Christmas Card – ₹49</h2>
   <a href="https://wa.me/918427248202?text=Hello%2C%20I%20want%20to%20order%20a%20Christmas%20card%20for%20Rs.49"
-     style="background:#168b45;color:white;padding:14px 22px;
+     
+onclick="event.preventDefault();var n=document.getElementById('name').value.trim();if(!n){alert('Please enter your name first');return;}var m='Sat Sri Akal ji, I want to order the SK Luxury Greetings Christmas Personalized Card. Customer Name: '+n+'. Price: Rs 49.';window.open(this.href.split('?')[0]+'?text='+encodeURIComponent(m),'_blank');"
+
+ style="background:#168b45;color:white;padding:14px 22px;
      text-decoration:none;border-radius:10px;font-weight:bold;
      display:inline-block;">
      Order on WhatsApp – ₹49
